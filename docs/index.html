@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="lcd">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#05100b">
+  <meta name="description" content="咔哒账本 —— 黑绿像素小票机里的一本口袋账本。数据只存在你的浏览器里，不上传。">
+  <meta name="application-name" content="咔哒账本">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="咔哒账本">
+  <title>咔哒账本 · 小票会消失，小日子会留下</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <script src="./theme.js"></script>
+  <script>
+    try { KadaTheme.apply(KadaTheme.readCache() || KadaTheme.defaultTheme()); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div id="app" aria-live="off">
+    <div class="boot-screen">
+      <div class="boot-mark">咔哒</div>
+      <div class="boot-sub">正在翻开账本…</div>
+      <div class="boot-pips"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <div id="overlay-root"></div>
+  <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <noscript>咔哒账本需要用 JavaScript 记下每一笔。</noscript>
+  <script src="./app.js"></script>
+  <script>
+    (function () {
+      var localOK = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      if (!("serviceWorker" in navigator) || !localOK || location.search.indexOf("nosw=1") >= 0) return;
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(function (err) {
+          if (window.console && console.warn) console.warn("咔哒账本：离线缓存暂不可用", err);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

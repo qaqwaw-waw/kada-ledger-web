@@ -1,0 +1,17 @@
+{
+  "version": "5fc43f3debca",
+  "builtAt": "2026-12-18T17:57:41.988Z",
+  "files": {
+    "app.css": 57227,
+    "app.js": 183610,
+    "index.html": 2234,
+    "manifest.json": 726,
+    "sw.js": 1626,
+    "theme.js": 9505,
+    "assets/icon-192.png": 1037,
+    "assets/icon-512.png": 2293,
+    "assets/icon.png": 1252,
+    "assets/fonts/fusion-pixel-ui.woff2": 25952,
+    "assets/fonts/press-start-2p.woff2": 29720
+  }
+}

@@ -4,7 +4,7 @@
 
 ## 直接使用
 
-- **长期地址（GitHub Pages）**：<https://qaqwaw-waw.github.io/kada-ledger-web/>。源码公开在 [qaqwaw-waw/kada-ledger-web](https://github.com/qaqwaw-waw/kada-ledger-web)，推送到 `main` 后由 GitHub Actions 自动重新构建并部署。
+- **长期地址（GitHub Pages）**：<https://qaqwaw-waw.github.io/kada-ledger-web/>。源码公开在 [qaqwaw-waw/kada-ledger-web](https://github.com/qaqwaw-waw/kada-ledger-web)；`main` 分支的 `docs/` 是构建后的发布副本，更新时先运行 `node scripts/build.mjs` 再推送。
 - 此前朋友试用地址（BrewPage 静态副本，可能到期）：<https://zebra-zro1ol9c1t.brewpage.app/>。原定截至 2027-01-18 00:05（北京时间）有效，未公开列出；长期使用请以 GitHub Pages 地址为准。
 - 本机开发/预览：`node test/serve-dist.mjs` 后打开 <http://127.0.0.1:4173/>。
 - 自行部署：把 `dist/` 里的全部文件部署到任意支持 HTTPS 的静态主机；也可以放在任意子路径（所有路径均相对）。不能只上传 `index.html` 一个文件。

@@ -1,0 +1,16 @@
+# Local tooling, logs and private publication credentials (never commit)
+runtime/
+tools/
+*.log
+
+# Browser test profiles, exported fixtures and caches
+test/edge-profile-*/
+test/downloads/
+test/__pycache__/
+scripts/__pycache__/
+test/shots/
+
+# OS / editor scratch files
+.DS_Store
+Thumbs.db
+*.tmp
