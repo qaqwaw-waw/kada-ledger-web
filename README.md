@@ -44,6 +44,7 @@ test/cdp.mjs            Headless Edge + CDP 测试辅助
 test/shots/             验证截图
 test/downloads/         验证导出的 PNG / JSON
 dist/                   可直接部署的成品
+docs/                   由构建同步生成的 GitHub Pages 发布副本（内容与 dist/ 相同）
 ```
 
 ```powershell
@@ -77,6 +78,6 @@ node test/pwa-e2e.mjs
 - `full-e2e.mjs`：完整记账流程、两个撕票入口、预算/周月季、分类、主题切换、主题 PNG 导出、备份含主题、清空保留主题、恢复备份主题、连接后重载持久化，共检查通过。
 - `responsive-look.mjs`：1280×900 桌面、360×740 与 320×640 小屏无横向溢出；桌面按手机形状的 460px 列居中。
 - `pwa-e2e.mjs`：manifest 可解析、Chrome 认为可安装、离线缓存包含关键资源、真正断网重载、离线记一笔并重载恢复、重新联网后仍在，均通过；没有控制台错误。
-- `public-smoke.mjs`：用全新浏览器配置打开上面的 HTTPS 地址，5.1 秒内加载完整首屏；预设换色与保存、Service Worker 激活、重载后配色与本机数据恢复均通过。`pwa-e2e.mjs` 也对公网地址完整通过：manifest 可安装、23 项离线与持久化检查全部成功。
+- `public-smoke.mjs`：用全新浏览器配置打开上面的 GitHub Pages HTTPS 地址，约 1.5 秒加载完整首屏；预设换色与保存、Service Worker 激活、重载后配色与本机数据恢复均通过。`pwa-e2e.mjs` 在本地预览中检查 manifest 可安装、离线重载和离线记账等流程。
 
-主题是根据用户选择的九色在运行时派生的（`src/theme.js` 的 `tokensFor`），请不要手动改生成的颜色令牌；改样式请改 `src/web.css` 或经 token 化的 `src/style.css`。网页分发使用按固定文案裁出的 `assets/fonts/fusion-pixel-ui.woff2`（约 26 KB），所有固定界面字都有像素字形；用户临时输入的罕见字会由系统中文语言字体补齐，不限制输入。完整字体 `fusion-pixel-12.woff2` 保留作制作子集与后续扩充字表。重新构建只更新 `dist`；若把站点复制到了其他主机或目录，请用最新 `dist` 覆盖该部署副本。
+主题是根据用户选择的九色在运行时派生的（`src/theme.js` 的 `tokensFor`），请不要手动改生成的颜色令牌；改样式请改 `src/web.css` 或经 token 化的 `src/style.css`。网页分发使用按固定文案裁出的 `assets/fonts/fusion-pixel-ui.woff2`（约 26 KB），所有固定界面字都有像素字形；用户临时输入的罕见字会由系统中文语言字体补齐，不限制输入。完整字体 `fusion-pixel-12.woff2` 保留作制作子集与后续扩充字表。重新构建会同步更新 `dist/` 和用于 GitHub Pages 的 `docs/`；若把站点复制到了其他主机或目录，请用最新 `dist` 覆盖该部署副本。
